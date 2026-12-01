@@ -2,14 +2,12 @@ import math
 import os
 import unittest
 import random
-from xml.etree.ElementInclude import include
 
 import numpy as np
 from matplotlib.patches import Rectangle
 from matplotlib import pyplot as plt
 
 from figure_generation.histogram_plotter import read_Ks_csv
-from figure_generation.ks_plot_aggregations_dgks_vs_truth import make_Tc_Ks_vs_truth_fig_with_subplots
 from modeling import ks_parsers, birth_and_death_with_escape
 
 

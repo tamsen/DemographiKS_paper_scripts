@@ -9,7 +9,7 @@ class TestKsMultipleChr(unittest.TestCase):
 
     def test_Ks_for_variation_in_dip_timing(self):
         demographiKS_out_path = '/home/tamsen/Data/DemographiKS_output_from_mesx/MultipleChr'
-        run_list_name = "Variation_in_dip_timing_v7"
+        run_list_name = "Variation_in_dip_timing_v8"
         demographics_run_list = ['DGKS_delta0p5_figR1_stop0K.rand10_m10d28y2026_h09m21s21',
                                 'DGKS_delta0p5_figR1_stop100K.rand10_m10d28y2026_h09m20s00',
                                  'DGKS_delta0p5_figR1_stop300K.rand10_m10d28y2026_h10m24s24',

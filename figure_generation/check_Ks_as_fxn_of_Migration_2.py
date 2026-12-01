@@ -82,7 +82,7 @@ class TestKsByMig2(unittest.TestCase):
 
     def test_Ks_for_gradual_speciation_0p01_Migration(self):
         demographiKS_out_path = '/home/tamsen/Data/DemographiKS_output_from_mesx/Ks_vs_Mg2/0p01percent'
-        run_list_name = "Ks_for_gradual_speciation_ie_Mig_with_varying_duration_0p01percent_v2."
+        run_list_name = "Ks_for_gradual_speciation_ie_Mig_with_varying_duration_0p01percent_v3."
         demographics_run_list = [False,
                                  'DGKS_0p0Mig0KY_fig2_row1.v1_m04d02y2026_h14m14s39',
                                  'DGKS_0p01Mig50KY_fig2_row1.v1_m04d02y2026_h18m14s58',
@@ -101,7 +101,7 @@ class TestKsByMig2(unittest.TestCase):
         ymax_Tc = [2400 for f in demographics_run_list]
         show_KS_predictions = [False, False, False]
         suptitle = "DemographiKS Ks histograms\n"
-        include_annotation=True
+        include_annotation=False
         plots_to_show_legend = []
         plot_title_lamda = lambda config: "Ks at Tnow\n" + \
                                           "Mig duration:" + \

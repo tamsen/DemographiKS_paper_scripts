@@ -36,7 +36,7 @@ def make_multi_row_Ks_fig_with_subplots(plotdatalist, output_png_path):
     num_rows=len(plotdatalist)
     num_runs = len(first_plot.demographics_run_list)
 
-    fig, ax = plt.subplots(num_rows, num_runs, figsize=(20, 4*num_rows))
+    fig, ax = plt.subplots(num_rows, num_runs, figsize=(20, 3*num_rows))
     dpi_req = 100
 
     for r in range(0, num_rows):
@@ -241,11 +241,12 @@ def plot_ks(i, this_ax, config_used, slim_ks_by_gene, spx_ks_by_gene,
     #this_ax.axvline(x=config_used.mean_Ks_from_Nb,
     #                color='g', linestyle='--', label="Tc due to Nb " + mean_Ks_from_Nb_string )
     if config_used.mig_rate > 0:
+        mig_color='gold'
         mig_start_as_Ks=config_used.t_div_as_ks- (config_used.Ks_per_YR*config_used.mig_start)
         mig_stop_as_Ks=config_used.t_div_as_ks- (config_used.Ks_per_YR*config_used.mig_stop)
-        this_ax.axvline(x=mig_start_as_Ks, color='g', linestyle=':', label="Mig start", linewidth=3)
-        this_ax.axvline(x=mig_stop_as_Ks, color='g', linestyle='--', label="Mig stop")
-        this_ax.axvspan(mig_stop_as_Ks, mig_start_as_Ks, alpha=0.25, color='g')
+        this_ax.axvline(x=mig_start_as_Ks, color=mig_color, linestyle=':', label="Mig start", linewidth=3)
+        this_ax.axvline(x=mig_stop_as_Ks, color=mig_color, linestyle='--', label="Mig stop")
+        this_ax.axvspan(mig_stop_as_Ks, mig_start_as_Ks, alpha=0.25, color=mig_color)
 
     if len(slim_ks_by_gene) > 0:
         if include_annotations:

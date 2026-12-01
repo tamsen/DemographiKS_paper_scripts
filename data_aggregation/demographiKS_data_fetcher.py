@@ -5,18 +5,19 @@ import process_wrapper
 
 class MyDGXDataFetcher(unittest.TestCase):
 
-    #'EMP_Coff_56b_m07d10y2026_h11m14s27' 'EMP_Coff_63_m07d10y2026_h18m06s47',   ,'EMP_Act_66d_m07d10y2026_h11m40s19','EMP_Coff_54a_m07d10y2026_h12m39s27','EMP_Act_68wgd_m07d10y2026_h10m18s53',
-    #'EMP_Coff_72_m07d12y2026_h09m11s00', 'EMP_Coff_4_m07d12y2026_h09m14s21',
     def test_fetch_demographiKS_data(self):
         run_list = [
-            'DGKS_0p0Mig50KY_figR1_row1.rand40_m10d28y2026_h14m39s51',
-            'DGKS_2p0Mig10000Y_figR1_row1.rand40_m10d28y2026_h14m50s42'
+            'EMP_Pop_50_m11d13y2026_h09m54s13'
         ]
-
+        # 'DGKS_1p0Mig50KY_fig2_row1.v3_m11d11y2026_h15m55s19''DGKS_1p0Mig50KY_fig2_row1.v2_m11d11y2026_h15m53s19',
+        #'EMP_Pop_48_m11d12y2026_h09m32s41'
+        #'EMP_Pop_30_m11d03y2026_h13m14s21',
+        #'EMP_Pop_36_m11d03y2026_h14m38s10'
+        # 'EMP_Pop_50_m11d13y2026_h09m54s13''EMP_Pop_49_m11d13y2026_h09m54s17',
         run_collection_name = "EMP"
         me_at_remote_URL = 'tdunn@mesx_cluster'
         output_root_folder = os.path.join("/usr/scratch2/userdata2/tdunn/DemographiKS_Output")
-        if True:
+        if False:
             output_root_folder = os.path.join("/usr/scratch2/userdata2/tdunn/DemographiKS_Output")
         else:
             output_root_folder=os.path.join("/usr/scratch2/userdata2/tdunn/DemographiKS_output",

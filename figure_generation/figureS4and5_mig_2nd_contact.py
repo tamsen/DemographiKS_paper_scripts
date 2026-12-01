@@ -11,7 +11,7 @@ class MyTestCase(unittest.TestCase):
 
     def test_figS4_migration_as_secondary_contact(self):
 
-        output_png_path='/home/tamsen/Data/DemographiKS_output_from_mesx/figS4_migration_as_secondary_contact_v2.png'
+        output_png_path='/home/tamsen/Data/DemographiKS_output_from_mesx/figS4_migration_as_secondary_contact_v4.png'
         qvalues_by_row=[0,1,1,1,1]
         r1_demographiKS_data_path = '/home/tamsen/Data/DemographiKS_output_from_mesx/Ks_vs_Mg2_50Y'
         r1_run_list_name = " "

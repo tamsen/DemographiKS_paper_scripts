@@ -11,10 +11,11 @@ class MyTestCase(unittest.TestCase):
 
     def test_fig3_migration_as_gradual_speciation(self):
 
-        output_png_path='/home/tamsen/Data/DemographiKS_output_from_mesx/fig3_migration_as_gradual_speciation.png'
+        output_png_path=('/home/tamsen/Data/DemographiKS_output_from_mesx/fig3_migration_as_gradual_speciation_'+
+                         '_gold_v1_m04d02y2026_h14m44s20.png')
         qvalues_by_row=[0,100,100,10,1]
         r1_demographiKS_data_path = '/home/tamsen/Data/DemographiKS_output_from_mesx/Ks_vs_Mg2/0p01percent'
-        r1_run_list_name = "Ks_for_gradual_speciation_ie_Mig_with_varying_duration_0p01percent_v2."
+        r1_run_list_name = "Ks_for_gradual_speciation_ie_Mig_with_varying_duration_0p01percent_v4_gold."
         r1_demographics_run_list = [
             'DGKS_0p0Mig0KY_fig2_row1.v1_m04d02y2026_h14m14s39',
                                  'DGKS_0p01Mig50KY_fig2_row1.v1_m04d02y2026_h18m14s58',
@@ -23,9 +24,9 @@ class MyTestCase(unittest.TestCase):
                                  'DGKS_0p01Mig500KY_fig2_row1.v1_m04d02y2026_h18m14s58',
                                  ]
         r1_specks_run_list = [False, False, False, False, False, False, False]
-        r1_xmax_Ks = [0.02 for f in r1_demographics_run_list]
-        r1_bins = [xmax_KS_i / 25 for xmax_KS_i in r1_xmax_Ks]
-        r1_ymax_Ks = [250 for f in r1_demographics_run_list]
+        r1_xmax_Ks = [0.015 for f in r1_demographics_run_list]
+        r1_bins = [xmax_KS_i / 20 for xmax_KS_i in r1_xmax_Ks]
+        r1_ymax_Ks = [200 for f in r1_demographics_run_list]
         r1_show_Ks_predictions = [False, False, False]
         r1_include_annotation = False
         r1_which_plot_panels_to_show_legend = []
@@ -46,10 +47,10 @@ class MyTestCase(unittest.TestCase):
                                      'DGKS_0p1Mig100KY_fig2_row1.v1_m04d02y2026_h14m12s46',
                                      'DGKS_0p1Mig250KY_fig2_row1.v1_m04d02y2026_h14m12s46',
                                      'DGKS_0p1Mig500KY_fig2_row1.v1_m04d02y2026_h14m12s47']
-        r2_plot_title_lamda = lambda config: "Ks at Tnow\n" + \
-                                          "Mig duration:" + \
-                                          str(qvalues_by_row[2]*(config.mig_stop - config.mig_start)) + " gen"
-
+        #r2_plot_title_lamda = lambda config: "Ks at Tnow\n" + \
+        #                                  "Mig duration:" + \
+        #                                  str(qvalues_by_row[2]*(config.mig_stop - config.mig_start)) + " gen"
+        r2_plot_title_lamda = lambda config: ""
         row2_data = SPKSvsDGKSPlotData(r2_demographiKS_data_path, r2_demographics_run_list, r2_run_list_name,
                                        r1_demographiKS_data_path, r1_specks_run_list,
                                        r1_bins, r1_xmax_Ks, r1_ymax_Ks,
@@ -59,16 +60,18 @@ class MyTestCase(unittest.TestCase):
         r3_demographiKS_data_path = '/home/tamsen/Data/DemographiKS_output_from_mesx/Ks_vs_Mg2/1p00percent'
         r3_run_list_name = "Ks_for_gradual_speciation_ie_Mig_with_varying_duration_1percent_v2."
         r3_demographics_run_list = ['DGKS_0p0Mig0KY_fig2_row1.v1_m04d02y2026_h14m14s39',
-                                     'DGKS_1p0Mig50KY_fig2_row1.v1_m04d02y2026_h14m44s20',
+                                    'DGKS_1p0Mig50KY_fig2_row1.v1_m04d02y2026_h14m44s20',
                                      'DGKS_1p0Mig100KY_fig2_row1.v1_m04d02y2026_h14m48s10',
                                      'DGKS_1p0Mig250KY_fig2_row1.v1_m04d02y2026_h14m48s14',
                                      'DGKS_1p0Mig500KY_fig2_row1.v1_m04d02y2026_h14m48s19',
                                      ]
+        #'DGKS_1p0Mig50KY_fig2_row1.v1_m04d02y2026_h14m44s20',
+        #'DGKS_1p0Mig50KY_fig2_row1.v3_m11d11y2026_h15m55s19''DGKS_1p0Mig50KY_fig2_row1.v2_m11d11y2026_h15m53s19',
 
         r3_plot_title_lamda = lambda config: "Ks at Tnow\n" + \
                                           "Mig duration:" + \
                                           str(qvalues_by_row[3]*(config.mig_stop - config.mig_start)) + " gen"
-
+        r3_plot_title_lamda = lambda config: ""
         row3_data = SPKSvsDGKSPlotData(r3_demographiKS_data_path, r3_demographics_run_list, r3_run_list_name,
                                        r1_demographiKS_data_path, r1_specks_run_list,
                                        r1_bins, r1_xmax_Ks, r1_ymax_Ks,
@@ -88,6 +91,7 @@ class MyTestCase(unittest.TestCase):
         r4_plot_title_lamda = lambda config: "Ks at Tnow\n" + \
                                           "Mig duration:" + \
                                           str(qvalues_by_row[4]*(config.mig_stop - config.mig_start)) + " gen"
+        r4_plot_title_lamda = lambda config: ""
         row4_data = SPKSvsDGKSPlotData(r4_demographiKS_data_path, r4_demographics_run_list, r4_run_list_name,
                                        r1_demographiKS_data_path, r1_specks_run_list,
                                        r1_bins, r1_xmax_Ks, r1_ymax_Ks,
